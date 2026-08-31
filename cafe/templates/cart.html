@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CFC Cafe - My Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='cart.css') }}">
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <h1>🛒 My Cart</h1>
+
+    {% if cart_items %}
+
+    <table>
+
+        <tr>
+            <th>Item Name</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Total (₹)</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart_items %}
+
+        <tr>
+
+            <!-- Item Name -->
+            <td>
+                {{ item["item_name"] }}
+            </td>
+
+            <!-- Price -->
+            <td>
+                ₹{{ "%.2f"|format(item["price"]) }}
+            </td>
+
+            <!-- Quantity -->
+            <td>
+
+                <form action="{{ url_for('update_cart', id=item['id']) }}"
+                      method="POST"
+                      class="qty-form">
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="{{ item['quantity'] }}"
+                        min="1"
+                        class="qty-input">
+
+                    <button type="submit" class="update-btn">
+                        Update
+                    </button>
+
+                </form>
+
+            </td>
+
+            <!-- Total -->
+            <td>
+                ₹{{ "%.2f"|format(item["price"] * item["quantity"]) }}
+            </td>
+
+            <!-- Remove -->
+            <td>
+
+                <a href="{{ url_for('remove_cart', id=item['id']) }}"
+                   class="remove-btn">
+
+                    Remove
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <!-- Order Summary -->
+
+    <div class="summary">
+
+        <p>
+            <b>Subtotal :</b>
+            ₹{{ "%.2f"|format(subtotal) }}
+        </p>
+
+        <p>
+            <b>GST (5%) :</b>
+            ₹{{ "%.2f"|format(gst_amount) }}
+        </p>
+
+        <hr>
+
+        <h2>
+            Grand Total :
+            ₹{{ "%.2f"|format(grand_total) }}
+        </h2>
+
+
+        <!-- Bottom Buttons -->
+
+        <div class="bottom-buttons">
+
+            <a href="{{ url_for('menu') }}"
+               class="back-btn">
+
+                Order Continue
+
+            </a>
+
+
+            <a href="{{ url_for('order') }}"
+               class="checkout-btn">
+
+                Proceed to Checkout
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- Empty Cart -->
+
+    <h2 class="empty">
+        🛒 Your Cart is Empty
+    </h2>
+
+
+    <a href="{{ url_for('menu') }}"
+       class="back-btn">
+
+        Back to Menu
+
+    </a>
+
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

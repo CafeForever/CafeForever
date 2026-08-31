@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Your Favourite</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+
+<body>
+
+    <h1 class="title">Choose Your Favourite</h1>
+
+    <section id="menu">
+
+        <div class="card-container">
+
+            <a href="/pizza">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/pizza.jpg') }}" alt="Pizza">
+                    <h3>Pizza</h3>
+                </div>
+            </a>
+
+            <a href="/burger">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/burger.jpg') }}" alt="Burger">
+                    <h3>Burger</h3>
+                </div>
+            </a>
+
+            <a href="/coffee">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/coffee.jpg') }}" alt="Coffee">
+                    <h3>Coffee</h3>
+                </div>
+            </a>
+
+           
+            <a href="/sweets">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/sweets.jpg') }}" alt="Sweets">
+                    <h3>Sweets</h3>
+                </div>
+            </a>
+
+            <a href="/sandwich">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/sandwitch.jpg') }}" alt="Sandwich">
+                    <h3>Sandwich</h3>
+                </div>
+            </a>
+
+        </div>
+
+        
+        <a href="/">
+            <button class="back-home-btn">
+                Back to Home
+            </button>
+        </a>
+
+    </section>
+
+</body>
+
+</html>

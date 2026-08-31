@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pizza.css') }}">
+</head>
+<body>
+
+<h1 class="title">🍕 Pizza Menu</h1>
+
+<div class="card-container">
+
+{% for pizza in pizzas %}
+
+<div class="card">
+
+    <img src="{{ pizza['image'] }}" alt="{{ pizza['item_name'] }}">
+
+    <h3>{{ pizza['item_name'] }}</h3>
+
+    ₹{{ pizza["price"] }}
+
+<br>
+    
+    
+    <p>{{ pizza['description'] }}</p>
+
+    <div class="button-group">
+
+        <form action="/add_to_cart" method="POST">
+
+            <input type="hidden" name="item_name" value="{{ pizza['item_name'] }}">
+            <input type="hidden" name="price" value="{{ pizza['price'] }}">
+            <input type="hidden" name="quantity" value="1">
+
+            <input 
+            type="hidden"
+            name="gst"
+            value="{{ pizza['gst'] }}">
+            
+            <button type="submit" class="cart-btn">
+                Add to Cart
+            </button>
+
+        </form>
+
+        <a href="/order">
+            <button class="order-btn">
+                Order Now
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="back-section">
+
+    <a href="/menu">
+        <button class="back-btn">
+            Back to Menu
+        </button>
+    </a>
+
+</div>
+
+
+
+</body>
+</html>

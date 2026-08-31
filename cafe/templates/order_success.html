@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Successful</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='order_success.css') }}">
+</head>
+
+<body>
+
+    <div class="success-box">
+
+        
+        <div class="icon">✅</div>
+
+        
+        <h1>Order Placed Successfully!</h1>
+
+      
+        <p>
+            Thank you for ordering from <b>Cafe Forever</b>.
+        </p>
+
+        <p>
+            Your delicious food is being prepared.
+        </p>
+
+        
+        <p class="delivery">
+            Estimated Delivery Time :
+            <b>30 - 40 Minutes</b>
+        </p>
+
+       
+        <div class="btn-group">
+
+            
+            <a href="/">
+                <button class="home-btn">
+                    Back to Home
+                </button>
+            </a>
+
+            <a href="/menu">
+                <button class="menu-btn">
+                    Order More
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

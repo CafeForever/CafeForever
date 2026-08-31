@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Food</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_food.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>➕ Add Food</h1>
+
+<form action="/add_food" method="POST">
+
+<label>Food Name</label>
+<input type="text" name="item_name" required>
+
+<label>Category</label>
+
+<select name="category" required>
+    <option>Burger</option>
+    <option>Pizza</option>
+    <option>Coffee</option>
+    <option>Sandwich</option>
+    <option>Sweets</option>
+</select>
+
+<label>Price</label>
+<input type="number" name="price" required>
+
+<label>GST (%)</label>
+
+<input
+type="number"
+name="gst"
+placeholder="Enter GST Percentage"
+required>
+
+<label>Image Path</label>
+<input type="text" name="image"
+placeholder="/static/images/burger5.jpg" required>
+
+<label>Description</label>
+<textarea name="description" rows="4"></textarea>
+
+<button type="submit">Add Food</button>
+
+</form>
+
+<br>
+
+<a href="/admin_dashboard">
+<button>⬅ Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

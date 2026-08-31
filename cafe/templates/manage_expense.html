@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Expenses</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='manage_expense.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💸 Manage Today's Expenses</h1>
+
+    <form action="/add_expense" method="POST" class="expense-form">
+
+        <select name="expense_name" required>
+
+            <option value="">Select Expense</option>
+
+            <option>Grocery</option>
+            <option>Vegetables</option>
+            <option>Milk Products</option>
+            <option>Bakery Products</option>
+            <option>Packaging</option>
+            <option>Gas Cylinder</option>
+            <option>Electricity Bill</option>
+            <option>Staff Salary</option>
+            <option>Other</option>
+
+        </select>
+
+        <input
+        type="number"
+        name="amount"
+        placeholder="Enter Amount"
+        required>
+
+        <button type="submit">
+            ➕ Add Expense
+        </button>
+
+    </form>
+
+    <table>
+
+        <tr>
+
+            <th>Expense Name</th>
+
+            <th>Amount (₹)</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        {% for expense in expenses %}
+
+        <tr>
+
+            <td>{{ expense["expense_name"] }}</td>
+
+            <td>₹ {{ expense["amount"] }}</td>
+
+            <td>
+
+                <a href="/delete_expense/{{ expense['id'] }}">
+
+                    <button class="delete-btn">
+
+                        Delete
+
+                    </button>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        <tr class="total-row">
+
+            <td><b>Total Today's Expense</b></td>
+
+            <td><b>₹ {{ total_expense }}</b></td>
+
+            <td></td>
+
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="/admin_dashboard">
+
+        <button class="back-btn">
+
+            ⬅ Back Dashboard
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

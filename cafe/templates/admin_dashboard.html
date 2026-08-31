@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CFC Cafe</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='admin_dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>☕ Cafe Forever</h2>
+
+    <a href="/admin_dashboard">🏠 Dashboard</a>
+
+    <a href="/add_food">➕ Add Food</a>
+
+    <a href="/manage_food">🍔 Manage Food</a>
+
+    <a href="/manage_expense">💸 Manage Expenses</a>
+
+    <a href="/view_orders">🛒 View Orders</a>
+
+    <a href="/">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+
+        <h1>Welcome Admin 👋</h1>
+
+        <p>Manage your Cafe Forever here.</p>
+
+        <p>📅 {{ today }}</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h1>{{ total_orders }}</h1>
+        </div>
+
+        
+
+        <div class="card">
+            <h3>Total Food Items</h3>
+            <h1>{{ total_food }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Today's Revenue</h3>
+            <h1>₹{{ today_revenue }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Today's Expense</h3>
+            <h1>₹{{ today_expense }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Today's Profit</h3>
+            <h1>₹{{ today_profit }}</h1>
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <a href="/add_food">
+            <button>Add Food</button>
+        </a>
+
+        <a href="/manage_food">
+            <button>Manage Food</button>
+        </a>
+
+        <a href="/manage_expense">
+            <button>Manage Expenses</button>
+        </a>
+
+        <a href="/view_orders">
+            <button>View Orders</button>
+        </a>
+
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

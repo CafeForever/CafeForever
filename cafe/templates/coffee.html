@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='coffee.css') }}">
+</head>
+<body>
+
+<h1 class="title">☕ Coffee Menu</h1>
+
+<div class="card-container">
+
+{% for coffee in coffees %}
+
+<div class="card">
+
+    <img src="{{ coffee['image'] }}" alt="{{ coffee['item_name'] }}">
+
+    <h3>{{ coffee['item_name'] }}</h3>
+
+    ₹{{ coffee["price"] }}
+
+<br>
+
+
+<p>{{ coffee['description'] }}</p>
+
+    <div class="button-group">
+
+        <form action="/add_to_cart" method="POST">
+
+            <input type="hidden" name="item_name" value="{{ coffee['item_name'] }}">
+            <input type="hidden" name="price" value="{{ coffee['price'] }}">
+            <input type="hidden" name="quantity" value="1">
+
+            <input
+            type="hidden"
+            name="gst"
+            value="{{ coffee['gst'] }}">
+
+            <button type="submit" class="cart-btn">
+                Add to Cart
+            </button>
+
+        </form>
+
+        <a href="/order">
+            <button class="order-btn">
+                Order Now
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="back-section">
+
+    <a href="/menu">
+        <button class="back-btn">
+            Back to Menu
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

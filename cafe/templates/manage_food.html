@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Food</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='manage_food.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍽 Manage Food</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Image</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>GST</th>
+    <th>Action</th>
+</tr>
+
+{% for food in foods %}
+
+<tr>
+
+    <td>{{ food['id'] }}</td>
+
+    <td>
+        <img src="{{ food['image'] }}" width="70" height="70">
+    </td>
+
+    <td>{{ food['item_name'] }}</td>
+
+    <td>{{ food['category'] }}</td>
+
+    <td>₹{{ food['price'] }}</td>
+
+    <td>{{ food['gst'] }}%</td>
+
+    <td>
+
+        <a href="/edit_food/{{ food['id'] }}">
+            <button class="edit">Edit</button>
+        </a>
+
+        <a href="/delete_food/{{ food['id'] }}">
+            <button class="delete">Delete</button>
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/add_food">
+<button class="add">➕ Add New Food</button>
+</a>
+
+<a href="/admin_dashboard">
+<button class="back">⬅ Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

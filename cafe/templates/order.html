@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='order.css') }}">
+</head>
+
+<body>
+
+<div class="order-container">
+
+    <h1>🍽 Place Your Order</h1>
+
+    <form action="/order_success" method="POST">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="tel" name="mobile" placeholder="Enter your mobile number" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Delivery Address</label>
+            <textarea name="address" rows="3" placeholder="Enter your address" required></textarea>
+        </div>
+
+        <div class="row">
+
+            <div class="input-group">
+                <label>City</label>
+                <input type="text" name="city" placeholder="City" required>
+            </div>
+
+            
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Payment Method</label>
+
+            <select name="payment" required>
+
+                <option value="">Select Payment Method</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                
+
+            </select>
+
+        </div>
+
+        <div class="order-summary">
+            
+            <h2>🛒 Order Summary</h2>
+            {% if cart_items %}
+            {% for item in cart_items %}
+            
+            <p>
+                <strong>{{ item["item_name"] }}</strong>
+                × {{ item["quantity"] }}
+                = ₹{{ "%.2f"|format(item["price"] * item["quantity"]) }}
+            </p>
+            
+            {% endfor %}
+            
+            <hr>
+            
+            <p>
+                
+                <strong>Subtotal :</strong>
+                ₹{{ "%.2f"|format(subtotal) }}
+            </p>
+            
+            <p>
+                <strong>GST (5%) :</strong>
+                ₹{{ "%.2f"|format(gst_amount) }}
+            </p>
+
+            <hr>
+
+            <h3>
+                Grand Total :
+                ₹{{ "%.2f"|format(grand_total) }}
+            </h3>
+
+            {% else %}
+
+            <p>Your Cart is Empty.</p>
+
+            {% endif %}
+        
+        </div>
+
+          
+
+        <button type="submit" class="place-order">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

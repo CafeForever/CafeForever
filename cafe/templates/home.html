@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="static/home.css">
+</head>
+<body>
+    <section class="hero">
+        <div id="navbar">
+           <h1 class="title_1">
+            <img src="static/images/logo.jpg" alt="Logo" class="title-logo">
+             Cafe Forever
+           </h1>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#menu">Menus</a>
+                <a href="#contact">Contact Us</a>
+                <a href="/cart">🛒Cart</a>
+            </div>
+            <div class="buttons">
+               
+                <a href="/admin" class="admin-btn">Admin Login</a>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Discover the</h1>
+            <h2>taste of real</h2>
+            <h2>flavors</h2>
+        </div>    
+    </section>    
+
+<section id="about">
+
+    <div class="about-container">
+
+        <div class="about-image">
+            <img src="static/images/about.jpg" alt="Nest Cafe">
+        </div>
+
+        <div class="about-text">
+            <h1>About Us</h1>
+
+            <p>
+    Welcome to Cafe Forever, your online destination for delicious food,
+    refreshing beverages, and freshly prepared treats, made with quality
+    ingredients and care.
+</p>
+
+<p>
+    We offer a wide variety of delicious coffee, pizza, burgers, sandwiches,
+    desserts, ice cream, and refreshing beverages, all available to order
+    conveniently online.
+</p>
+
+<p>
+    Our goal is to make your food ordering experience simple, convenient,
+    and enjoyable, while delivering great taste and quality with every order.
+</p>
+
+<p>
+    Whether you're craving your favourite coffee, a tasty meal, or a sweet
+    treat, Cafe Forever makes it easy to explore our menu, place your order
+    online, and enjoy delicious food from the comfort of your home.
+</p>
+
+            <div class="about-features">
+                <div>☕ Premium Coffee</div>
+                <div>🍕 Fresh Food</div>
+                <div>😊 Friendly Service</div>
+                <div>⭐ Cozy Atmosphere</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section id="special-combo">
+
+    <div class="combo-heading">
+        <h1>☕ Cafe's Special Combo</h1>
+        <p>Our special combination made just for you!</p>
+    </div>
+
+    <div class="combo-card">
+
+        <div class="combo-image">
+            <img src="{{ url_for('static', filename='images/special-combo.jpg') }}"
+                 alt="Cafe's Special Combo">
+        </div>
+
+        <div class="combo-content">
+
+            <h2>🍕 Pizza + 🍔 Burger + 🥤 Cold Coffee</h2>
+
+            <p>
+                Enjoy our delicious pizza, tasty burger and refreshing
+                cold coffee together in one special combo.
+            </p>
+
+            <div class="combo-items">
+
+                <span>🍕 Pizza</span>
+                <span>🍔 Burger</span>
+                <span>🥤 Cold Coffee</span>
+
+            </div>
+
+            <h3 class="combo-price">₹299</h3>
+
+            <a href="/order" class="combo-btn">
+                Order Now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<h1 class="title">Choose Your Favourite </h1>
+
+    <section id="menu">
+        <div class="card-container">
+            <a href="/pizza">
+                <div class="card">
+                    <img src="/static/images/pizza.jpg">
+                    <h3>Pizza</h3>
+                </div>
+            </a>
+            <a href="/burger">
+                <div class="card">
+                    <img src="/static/images/burger.jpg">
+                    <h3>Burger</h3>
+                </div>
+            </a>
+            
+            <a href="/coffee">
+                <div class="card">
+                    <img src="/static/images/coffee.jpg">
+                    <h3>Coffee</h3>
+                </div>
+            </a>
+            
+            <a href="/sweets">
+                <div class="card">
+                    <img src="/static/images/sweets.jpg">
+                    <h3>Sweets</h3>
+                </div>
+            </a>
+            <a href="/sandwich">
+                <div class="card">
+                    <img src="/static/images/sandwitch.jpg">
+                    <h3>Sandwich</h3>
+                </div>
+            </a>
+
+
+            
+        </div>
+    </section>
+
+
+<section class="reviews-section">
+
+    <div class="reviews-heading">
+        <h1>⭐ Customer Reviews</h1>
+        <p>What our customers say about Cafe Forever</p>
+    </div>
+
+    <div class="reviews-container">
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                "Amazing coffee and delicious food! The taste was really
+                good."
+            </p>
+            <h3>— Shreesha</h3>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                "Loved the pizza and cold coffee."
+            </p>
+            <h3>— Priya</h3>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <p>
+                "Very nice place to spend time with friends. Food quality
+                and service were really good."
+            </p>
+            <h3>— Riya</h3>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                "The burger was fresh and tasty. I really enjoyed."
+            </p>
+            <h3>— Aditi</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="contact-heading">
+        <h1>Contact Us</h1>
+        <br>
+        <p>Get In Touch With Us</p>
+    </div>
+
+    <div class="contact-box">
+
+        <div class="contact-card">
+            <h3>Address</h3>
+            <p>1st floor,shahu plaza<br>3rd lane,Near Royal wedding hall<br>Gargoti</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Phone</h3>
+            <p>+91 7769847377</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Email</h3>
+            <p>cafeforever@gmail.com</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Opening Hours</h3>
+            <p>Mon - Sun<br>9:00 AM - 10:00 PM</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+<div class="footer-container">    
+     <div class="myclass2">
+        <h1><img src="static/images/logo.jpg" alt="Logo" class="title-logo"> Cafe Forever</h1>
+        <p>
+            Cafe Forever is a cozy place where great coffee meets delicious food. We serve freshly brewed coffee, pizza, burgers, sandwiches, sweets and more in a warm and welcoming atmosphere. Our goal is to provide quality taste, friendly service and memorable moments for every customer.
+        </p>
+    </div>
+    
+    <div class="myclass">
+        <h1>Quick Links</h1>
+        <div class="links">
+            <a href="#">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact Us</a>
+            <a href="/cart">Cart</a>
+        </div>
+    </div>
+
+    <div class="myclass1">
+        <h1>Contact Us</h1>
+
+        <h4>📧 cafeforever@gmail.com</h4>
+        <h4>📞 +91 7769847377</h4>
+        <h4>📍 Kolhapur</h4>
+    </div>
+</div>      
+
+</footer>
+
+</body>
+</html>

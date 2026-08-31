@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweets Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sweets.css') }}">
+</head>
+<body>
+
+<h1 class="title">🍰 Sweets Menu</h1>
+
+<div class="card-container">
+
+{% for sweet in sweets %}
+
+<div class="card">
+
+    <img src="{{ sweet['image'] }}" alt="{{ sweet['item_name'] }}">
+
+    <h3>{{ sweet['item_name'] }}</h3>
+
+    ₹{{ sweet["price"] }}
+
+<br>
+
+   
+    
+    <p>{{ sweet['description'] }}</p>
+
+    <div class="button-group">
+
+        <form action="/add_to_cart" method="POST">
+
+            <input type="hidden" name="item_name" value="{{ sweet['item_name'] }}">
+            <input type="hidden" name="price" value="{{ sweet['price'] }}">
+            <input type="hidden" name="quantity" value="1">
+
+            <input 
+            type="hidden"
+            name="gst"
+            value="{{ sweet['gst'] }}">
+
+            <button type="submit" class="cart-btn">
+                Add to Cart
+            </button>
+
+        </form>
+
+        <a href="/order">
+            <button class="order-btn">
+                Order Now
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="back-section">
+
+    <a href="/menu">
+        <button class="back-btn">
+            Back to menu
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>
