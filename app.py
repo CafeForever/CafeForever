@@ -1,7 +1,10 @@
 from flask import Flask, render_template, request, redirect, session, flash
 import sqlite3
 
-app = Flask(__name__)
+app = Flask(__name__,
+template_folder="cafe/templates",
+static_folder="cafe/static")
+
 app.secret_key = "cfc_secret"
 
 
